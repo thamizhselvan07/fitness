@@ -1,4 +1,4 @@
-from equipment.models import EquipmentUsage
+from fitness.equipment.models import EquipmentUsage
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 import pandas as pd

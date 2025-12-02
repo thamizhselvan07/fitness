@@ -1,5 +1,5 @@
 from django.db import models
-from members.models import MemberProfile
+from fitness.members.models import MemberProfile
 
 class WorkoutPlan(models.Model):
     member = models.ForeignKey(MemberProfile, on_delete=models.CASCADE)

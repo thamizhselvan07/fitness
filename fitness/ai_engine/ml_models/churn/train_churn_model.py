@@ -1,4 +1,4 @@
-from members.models import Attendance
+from fitness.members.models import Attendance
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 import pandas as pd

@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -38,13 +39,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "authentication",
-    "members",
-    "equipment",
-    "workout",
-    "routine_requests",
-    "notices",
-    "ai_engine",   # your ML app
+    "fitness.authentication",
+    "fitness.members",
+    "fitness.equipment",
+    "fitness.workout",
+    "fitness.routine_requests",
+    "fitness.notices",
+    "fitness.ai_engine",   # your ML app
 ]
 
 MIDDLEWARE = [
@@ -76,17 +77,22 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "fitness.wsgi.application"
 
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "gymdb",
-        "USER": "postgres",
-        "PASSWORD": "Tham@9787",
-        "HOST": "localhost",
-        "PORT": "18000",
+        "NAME": os.environ.get("POSTGRES_DB", "gymdb"),
+        "USER": os.environ.get("POSTGRES_USER", "postgres"),
+        "PASSWORD": os.environ.get("POSTGRES_PASSWORD", "Tham@9787"),
+        "HOST": os.environ.get("POSTGRES_HOST", "localhost"),
+        "PORT": os.environ.get("POSTGRES_PORT", "18000"),
     }
 }
 
 AUTH_USER_MODEL = "authentication.User"
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 STATIC_URL = "static/"
