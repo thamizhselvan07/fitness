@@ -1,0 +1,68 @@
+/* App.css - Main styles for Gym Management frontend */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f6f8fa;
+  margin: 0;
+  padding: 0;
+}
+.App {
+  min-height: 100vh;
+}
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.dashboard-content {
+  display: flex;
+  flex: 1;
+}
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  margin: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.page-header {
+  margin-bottom: 2rem;
+}
+.stats-grid {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.stat-icon {
+  margin-right: 1rem;
+}
+.stat-info h3 {
+  margin: 0 0 0.5rem 0;
+}
+.stat-number {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.stat-badge {
+  background: #6366f1;
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+  margin-left: 0.5rem;
+}
+.chart-container {
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
