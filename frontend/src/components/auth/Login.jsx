@@ -89,14 +89,6 @@ const Login = () => {
             )}
           </button>
         </form>
-
-        <div className="login-footer">
-          <div className="demo-credentials">
-            <h4>Demo Credentials:</h4>
-            <p><strong>Admin:</strong> username: admin, password: admin123</p>
-            <p><strong>Member:</strong> username: john_doe, password: password123</p>
-          </div>
-        </div>
       </div>
     </div>
   );

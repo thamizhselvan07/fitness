@@ -55,12 +55,12 @@ const WorkoutPlans = () => {
       const response = await aiService.generateWorkout(
         memberDetails.goal,
         memberDetails.experience,
-        trafficLevel
+        parseInt(trafficLevel)
       );
-      setGeneratedPlan(response.workout_plan);
+      setGeneratedPlan(response.workout);
       toast.success('Workout plan generated successfully!');
     } catch (error) {
-      toast.error('Failed to generate workout plan');
+      toast.error(error.response?.data?.error || 'Failed to generate workout plan');
     } finally {
       setLoading(false);
     }

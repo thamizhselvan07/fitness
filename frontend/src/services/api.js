@@ -15,10 +15,10 @@ api.interceptors.request.use(
     // Add CSRF token from cookie for Django
     const getCookie = (name) => {
       const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-      return match ? match[2] : null;
+      return match ? decodeURIComponent(match[2]) : null;
     };
     const csrftoken = getCookie('csrftoken');
-    if (csrftoken && (config.method === 'post' || config.method === 'put' || config.method === 'delete')) {
+    if (csrftoken && (config.method === 'post' || config.method === 'put' || config.method === 'delete' || config.method === 'patch')) {
       config.headers['X-CSRFToken'] = csrftoken;
     }
     return config;

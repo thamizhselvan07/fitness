@@ -35,7 +35,7 @@ export const aiService = {
 
   // Workout Generation
   generateWorkout: async (goal, experience, traffic_level) => {
-    const response = await api.post('/ai/workout/generate/', {
+    const response = await api.post('/ai/generate/workout/', {
       goal,
       experience,
       traffic_level
