@@ -19,6 +19,18 @@ class MemberProfile(models.Model):
         ('intermediate', 'Intermediate'),
         ('advanced', 'Advanced')
     ], default='beginner')
+    
+    # NEW FIELDS FOR AI & DIET
+    diseases = models.JSONField(default=list, blank=True, help_text="List of diseases e.g. ['Diabetes', 'PCOS']")
+    diet_preference = models.CharField(max_length=20, choices=[
+        ('veg', 'Vegetarian'),
+        ('non_veg', 'Non-Vegetarian'),
+        ('vegan', 'Vegan'),
+        ('egg', 'Eggetarian')
+    ], default='non_veg')
+    physique_image = models.ImageField(upload_to='physique_images/', null=True, blank=True)
+    body_type = models.CharField(max_length=50, blank=True, help_text="AI estimated body type")
+    
     membership_start = models.DateField(auto_now_add=True)
     membership_end = models.DateField(null=True, blank=True)
     is_active = models.BooleanField(default=True)

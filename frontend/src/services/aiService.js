@@ -43,12 +43,24 @@ export const aiService = {
     return response.data;
   },
 
-  // Routine Modification
   modifyRoutine: async (request, current_plan) => {
     const response = await api.post('/ai/routine/modify/', {
       request,
       current_plan
     });
     return response.data;
+  },
+
+  analyzePhysique: async (formData) => {
+    try {
+      const response = await api.post('/ai/analyze/physique/', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
   }
 };

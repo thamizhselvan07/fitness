@@ -9,7 +9,11 @@ const ProtectedRoute = ({ children, role }) => {
   }
 
   if (role && user.role !== role) {
-    // If user role doesn't match required role, redirect to their dashboard
+    // Special case: Trainers can access Admin routes (simplified for MVP)
+    if (role === 'admin' && user.role === 'trainer') {
+      return children;
+    }
+    // If user role doesn't match, redirect
     return <Navigate to={user.role === 'admin' ? '/admin' : '/member'} replace />;
   }
 

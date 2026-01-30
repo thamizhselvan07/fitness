@@ -35,7 +35,7 @@ const Sidebar = ({ role }) => {
     { to: '/member/profile', icon: UserCircle, label: 'Profile' }
   ];
 
-  const links = role === 'admin' ? adminLinks : memberLinks;
+  const links = (role === 'admin' || role === 'trainer') ? adminLinks : memberLinks;
 
   return (
     <aside className="sidebar">
@@ -44,7 +44,7 @@ const Sidebar = ({ role }) => {
           <NavLink
             key={link.to}
             to={link.to}
-            className={({ isActive }) => 
+            className={({ isActive }) =>
               `sidebar-link ${isActive ? 'active' : ''}`
             }
           >

@@ -16,5 +16,8 @@ urlpatterns = [
     
     # Workout Generation
     path('generate/workout/', views.generate_workout_view, name='generate_workout'),
+    
+    # Physique Analysis
+    path('analyze/physique/', views.analyze_physique_view, name='analyze_physique'),
 ]
 

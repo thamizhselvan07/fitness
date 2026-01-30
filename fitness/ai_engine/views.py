@@ -153,3 +153,18 @@ def generate_workout_view(request):
         return JsonResponse({'error': 'Invalid JSON'}, status=400)
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
+
+@csrf_exempt
+@require_http_methods(["POST"])
+def analyze_physique_view(request):
+    """Analyze physique image"""
+    try:
+        # In a real app, handle request.FILES['image']
+        # image = request.FILES.get('image')
+        
+        from .physique_analyzer import analyze_physique_logic
+        result = analyze_physique_logic("dummy_path")
+        
+        return JsonResponse({'analysis': result})
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)

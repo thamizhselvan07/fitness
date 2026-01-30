@@ -46,7 +46,8 @@ INSTALLED_APPS = [
     "fitness.workout",
     "fitness.routine_requests",
     "fitness.notices",
-    "fitness.ai_engine",   # your ML app
+    "fitness.ai_engine",
+    "fitness.diet",
 ]
 
 MIDDLEWARE = [
@@ -112,6 +113,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost",
     "http://127.0.0.1:3000",
     "http://127.0.0.1",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
 ]
 
 CORS_ALLOW_CREDENTIALS = True

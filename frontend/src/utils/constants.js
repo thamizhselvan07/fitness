@@ -54,4 +54,6 @@ export const BATCHES = [
   'Evening 8-10 PM'
 ];
 
-export const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+export const API_BASE_URL = 'http://127.0.0.1:8000';
+export const ACCESS_TOKEN = 'access';
+export const REFRESH_TOKEN = 'refresh';

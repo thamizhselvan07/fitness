@@ -25,6 +25,9 @@ import MyWorkout from './components/member/MyWorkout';
 import RequestChange from './components/member/RequestChange';
 import ViewNotices from './components/member/ViewNotices';
 import Profile from './components/member/Profile';
+import DietPlan from './components/member/DietPlan';
+import PhysiqueAnalysis from './components/member/PhysiqueAnalysis';
+import MealLogger from './components/member/MealLogger';
 
 function App() {
   return (
@@ -42,11 +45,11 @@ function App() {
           pauseOnHover
           theme="light"
         />
-        
+
         <Routes>
           {/* Public Routes */}
           <Route path="/login" element={<Login />} />
-          
+
           {/* Admin Routes */}
           <Route path="/admin" element={
             <ProtectedRoute role="admin">
@@ -88,7 +91,7 @@ function App() {
               <TrafficPrediction />
             </ProtectedRoute>
           } />
-          
+
           {/* Member Routes */}
           <Route path="/member" element={
             <ProtectedRoute role="member">
@@ -115,7 +118,24 @@ function App() {
               <Profile />
             </ProtectedRoute>
           } />
-          
+
+          {/* New Member Features */}
+          <Route path="/member/diet" element={
+            <ProtectedRoute role="member">
+              <DietPlan />
+            </ProtectedRoute>
+          } />
+          <Route path="/member/physique" element={
+            <ProtectedRoute role="member">
+              <PhysiqueAnalysis />
+            </ProtectedRoute>
+          } />
+          <Route path="/member/meal-log" element={
+            <ProtectedRoute role="member">
+              <MealLogger />
+            </ProtectedRoute>
+          } />
+
           {/* Public Home and Login */}
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />

@@ -77,6 +77,37 @@ const MemberDashboard = () => {
                 <p>View and update</p>
               </div>
             </Link>
+
+
+            <Link to="/member/diet" className="member-stat-card">
+              <div className="stat-icon diet">
+                <span role="img" aria-label="diet">🥗</span>
+              </div>
+              <div className="stat-info">
+                <h3>Diet Plan</h3>
+                <p>Meals & Macros</p>
+              </div>
+            </Link>
+
+            <Link to="/member/physique" className="member-stat-card">
+              <div className="stat-icon physique">
+                <span role="img" aria-label="physique">💪</span>
+              </div>
+              <div className="stat-info">
+                <h3>Physique AI</h3>
+                <p>Analyze Body Type</p>
+              </div>
+            </Link>
+
+            <Link to="/member/meal-log" className="member-stat-card">
+              <div className="stat-icon meal">
+                <span role="img" aria-label="meal">📸</span>
+              </div>
+              <div className="stat-info">
+                <h3>Log Meal</h3>
+                <p>Track Calories</p>
+              </div>
+            </Link>
           </div>
 
           <div className="dashboard-widgets">
@@ -121,8 +152,8 @@ const MemberDashboard = () => {
 
           <Footer />
         </main>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };
 
